@@ -47,7 +47,7 @@ COPY = dict(
         "Even if humanity dies, the machines we have created",
         "will inherit our love and create the future",
     ],
-    fig="FIG. 01 · SPICA TRIPLE SYSTEM · VLTI/GRAVITY (2026)",
+    fig="FIG. 01 · SPICA TRIPLE · VLTI/GRAVITY (2026)",
     location="SHANGHAI · 31.02°N 121.43°E",
 )
 
@@ -65,24 +65,24 @@ FALLBACK = {
 }
 # css class -> (family_key, weight, size, tracking, color_token, extra_css)
 TYPE = {
-    "kicker":  ("mono",    400,  8.8,  2.0,  "fg4", ""),
-    "display": ("display", 300, 52.0, -0.4,  "fg1", 'font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;'),
-    "lead":    ("body",    400, 15.5,  0.1,  "fg3", ""),
-    "prose":   ("body",    400, 14.5,  0.05, "fg2", ""),
-    "micro":   ("mono",    400,  7.8,  1.25, "fg4", ""),
-    "microb":  ("mono",    400,  8.4,  1.7,  "fg4", ""),
-    "metric":  ("mono",    400, 18.0, -0.4,  "fg1", ""),
-    "legn":    ("body",    400, 12.2,  0.0,  "fg2", ""),
-    "legp":    ("mono",    400, 10.2,  0.0,  "fg4", ""),
+    "kicker":  ("mono",    400, 10.5,  1.6,  "fg4", ""),
+    "display": ("display", 300, 54.0, -0.4,  "fg1", 'font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;'),
+    "lead":    ("body",    400, 17.0,  0.05, "fg3", ""),
+    "prose":   ("body",    400, 15.5,  0.05, "fg2", ""),
+    "micro":   ("mono",    400, 10.0,  0.9,  "fg4", ""),
+    "microb":  ("mono",    400, 10.5,  1.3,  "fg4", ""),
+    "metric":  ("mono",    400, 21.0, -0.4,  "fg1", ""),
+    "legn":    ("body",    400, 13.0,  0.0,  "fg2", ""),
+    "legp":    ("mono",    400, 11.5,  0.0,  "fg4", ""),
 }
 
 THEMES = {
     "light": dict(
         art="ink-light.webp",
         fg1="#151b23",
-        fg2="#3a4450",
-        fg3="#6c7682",
-        fg4="#929ca6",
+        fg2="#323c47",
+        fg3="#535d68",
+        fg4="#65707c",
         line1="#cbd5df",
         line2="#e4ebf1",
         s1="#2c4e70",
@@ -97,9 +97,9 @@ THEMES = {
     "dark": dict(
         art="ink-dark.webp",
         fg1="#edf2f7",
-        fg2="#b5c0cc",
-        fg3="#7c8794",
-        fg4="#5a6573",
+        fg2="#c2ccd8",
+        fg3="#98a3b0",
+        fg4="#818d9b",
         line1="#2c3643",
         line2="#1d242f",
         s1="#92bede",
@@ -526,7 +526,7 @@ def build_poster(theme_name, stats, embed_fonts=True):
         + " ".join(COPY["prose"])
         + f" ({stats['commits_1y']} commits, {stats['repos']} repositories)."
     )
-    d = Doc(880, 556, label)
+    d = Doc(880, 566, label)
 
     # SVG filters for authentic procedural watercolor & wet-paper pigment edges
     d.add_def(
@@ -543,10 +543,10 @@ def build_poster(theme_name, stats, embed_fonts=True):
 
     # ── Left Editorial Column (x: 0..450) ──
     d.text("kicker", 1, 50, COPY["kicker"])
-    d.text("display", -2, 122, COPY["name"])
-    d.text("lead", 2, 160, COPY["lead"])
+    d.text("display", -2, 124, COPY["name"])
+    d.text("lead", 2, 164, COPY["lead"])
     for idx, line in enumerate(COPY["prose"]):
-        d.text("prose", 2, 274 + idx * 26, line)
+        d.text("prose", 2, 272 + idx * 28, line)
 
     # ── Right Borderless Watercolor Artwork (transparent RGBA WebP, zero seams!) ──
     art_path = os.path.join(ART_DIR, t["art"])
@@ -559,8 +559,8 @@ def build_poster(theme_name, stats, embed_fonts=True):
     )
     d.text("micro", f"{ix + iw / 2:.1f}", 352, COPY["fig"], anchor="middle")
 
-    # ── Bottom Unified Watercolor & Dip-Pen Telemetry Band (y: 406..556) ──
-    oy = 406
+    # ── Bottom Unified Watercolor & Dip-Pen Telemetry Band (y: 404..566) ──
+    oy = 404
     right_x = 544.0
     rw = 880.0 - right_x
 
@@ -568,8 +568,8 @@ def build_poster(theme_name, stats, embed_fonts=True):
     d.add("  " + hand_ruled_line(0, 880, oy + 0.8, t["line1"], seed=12.0, sw=0.85, op=0.75))
 
     # Left: 3-Layer Watercolor Language Wash Bar (x: 0..436)
-    d.text("microb", 0, oy + 25, "LANGUAGES")
-    d.text("micro", 436, oy + 25, "BY BYTE SHARE", anchor="end")
+    d.text("microb", 0, oy + 27, "LANGUAGES")
+    d.text("micro", 436, oy + 27, "BY BYTE SHARE", anchor="end")
 
     langs = stats.get("languages") or DEFAULT_STATS["languages"]
     palette = [t["s1"], t["s2"], t["s3"], t["s4"]]
@@ -580,28 +580,28 @@ def build_poster(theme_name, stats, embed_fonts=True):
     for idx, (lang_name, pct) in enumerate(langs[:4]):
         col = palette[min(idx, len(palette) - 1)]
         w = max(8.0, total_w * (pct / 100.0))
-        d_bleed = brush_bar_path(cur_x - 1.0, oy + 37.0, w + 2.0, 8.2, seed=31.0 + idx * 5.1, rough=0.95)
-        d_core = brush_bar_path(cur_x, oy + 38.2, w, 5.6, seed=41.0 + idx * 5.1, rough=0.65)
+        d_bleed = brush_bar_path(cur_x - 1.0, oy + 40.0, w + 2.0, 8.2, seed=31.0 + idx * 5.1, rough=0.95)
+        d_core = brush_bar_path(cur_x, oy + 41.2, w, 5.6, seed=41.0 + idx * 5.1, rough=0.65)
         d.add(f'  <path d="{d_bleed}" fill="{col}" opacity="0.22" filter="url(#wc_bleed)"/>')
         d.add(f'  <path d="{d_core}" fill="{col}" opacity="0.76" filter="url(#wc_edge)"/>')
         d.add(f'  <path d="{d_core}" fill="none" stroke="{col}" stroke-width="0.65" opacity="0.55" filter="url(#wc_edge)"/>')
         cur_x += w + gap
 
         # Watercolor drop + optically exact <tspan> legend spacing (never collides!)
-        drop_d = organic_dot(leg_x + 3.2, oy + 63.0, 3.5, seed=60.0 + idx * 4.1)
+        drop_d = organic_dot(leg_x + 3.4, oy + 67.5, 3.6, seed=60.0 + idx * 4.1)
         d.add(f'  <path d="{drop_d}" fill="{col}" opacity="0.82" filter="url(#wc_edge)"/>')
         pct_str = f"{pct}%"
         d.used.setdefault((TYPE["legn"][0], TYPE["legn"][1]), set()).update(lang_name)
         d.used.setdefault((TYPE["legp"][0], TYPE["legp"][1]), set()).update(pct_str)
         d.add(
-            f'  <text class="legn" x="{leg_x + 11.5:.1f}" y="{oy + 67}">'
+            f'  <text class="legn" x="{leg_x + 12.0:.1f}" y="{oy + 72}">'
             f'{esc(lang_name)}<tspan class="legp" dx="6">{esc(pct_str)}</tspan></text>'
         )
-        leg_x += 11.5 + measure_text("legn", lang_name) + 6.0 + measure_text("legp", pct_str) + 22.0
+        leg_x += 12.0 + measure_text("legn", lang_name) + 6.0 + measure_text("legp", pct_str) + 20.0
 
     # Right: 60-Day Dip-Pen Ink Tally + Flowing Watercolor Envelope Wash
-    d.text("microb", int(right_x), oy + 25, "ACTIVITY · 60D")
-    d.text("micro", 878, oy + 25, "INK LOG", anchor="end")
+    d.text("microb", int(right_x), oy + 27, "ACTIVITY · 60D")
+    d.text("micro", 878, oy + 27, "INK LOG", anchor="end")
 
     pulse = stats.get("daily_60d") or [0] * 60
     if len(pulse) < 2:
@@ -614,42 +614,42 @@ def build_poster(theme_name, stats, embed_fonts=True):
         lo, hi = max(0, i - 2), min(len(pulse), i + 3)
         avg_v = sum(pulse[lo:hi]) / (hi - lo)
         sx = right_x + i * step
-        ey = oy + 55.2 - (2.0 + (avg_v / max_p) * 18.0) + smooth_noise(i * 0.45, 88.0) * 1.1
+        ey = oy + 58.2 - (2.0 + (avg_v / max_p) * 18.0) + smooth_noise(i * 0.45, 88.0) * 1.1
         env_top.append(f"{sx:.1f} {ey:.1f}")
-    wash_d = f"M{right_x:.1f} {oy + 56.2:.1f} L{' L'.join(env_top)} L880.0 {oy + 56.2:.1f} Z"
+    wash_d = f"M{right_x:.1f} {oy + 59.2:.1f} L{' L'.join(env_top)} L880.0 {oy + 59.2:.1f} Z"
     d.add(f'  <path d="{wash_d}" fill="{t["wash"]}" opacity="{t["wash_op"]}" filter="url(#wc_bleed)"/>')
-    d.add("  " + hand_ruled_line(right_x - 2, 882, oy + 56.0, t["line1"], seed=53.0, sw=0.7, op=0.68))
+    d.add("  " + hand_ruled_line(right_x - 2, 882, oy + 59.0, t["line1"], seed=53.0, sw=0.7, op=0.68))
 
     p_hi = max(1, math.ceil(max_p * 0.72))
     p_mid = max(1, math.ceil(max_p * 0.38))
     for i, v in enumerate(pulse):
         sx = right_x + i * step
         if v <= 0:
-            dot_d = organic_dot(sx, oy + 55.2, 0.85, seed=300.0 + i * 1.9)
+            dot_d = organic_dot(sx, oy + 58.2, 0.85, seed=300.0 + i * 1.9)
             d.add(f'  <path d="{dot_d}" fill="{t["line1"]}" opacity="0.85"/>')
         else:
             h = 3.5 + (v / max_p) * 20.5
             col = t["s1"] if v >= p_hi else (t["s2"] if v >= p_mid else t["s3"])
-            d_stem = dip_pen_stem(sx, oy + 56.0, h, seed=400.0 + i * 2.7)
+            d_stem = dip_pen_stem(sx, oy + 59.0, h, seed=400.0 + i * 2.7)
             d.add(f'  <path d="{d_stem}" fill="{col}" opacity="0.92"/>')
 
     # 3 Tabular Metrics
-    c2 = right_x + round(rw * 0.37)
+    c2 = right_x + round(rw * 0.38)
     c3 = right_x + round(rw * 0.72)
-    d.text("metric", int(right_x), oy + 95, fmt_num(stats.get("commits_1y", 0)))
-    d.text("micro", int(right_x), oy + 108.5, "COMMITS · 1Y")
+    d.text("metric", int(right_x), oy + 99, fmt_num(stats.get("commits_1y", 0)))
+    d.text("micro", int(right_x), oy + 115, "COMMITS · 1Y")
 
-    d.text("metric", int(c2), oy + 95, fmt_num(stats.get("repos", 0)))
-    d.text("micro", int(c2), oy + 108.5, "REPOS")
+    d.text("metric", int(c2), oy + 99, fmt_num(stats.get("repos", 0)))
+    d.text("micro", int(c2), oy + 115, "REPOS")
 
-    d.text("metric", int(c3), oy + 95, fmt_num(stats.get("active_days_60d", 0)))
-    d.text("micro", int(c3), oy + 108.5, "ACTIVE · 60D")
+    d.text("metric", int(c3), oy + 99, fmt_num(stats.get("active_days_60d", 0)))
+    d.text("micro", int(c3), oy + 115, "ACTIVE · 60D")
 
     # Bottom Observatory Stamp (Live Shanghai Lunar Phase + Sync Date)
     _, frac, illum, phase_name = lunar_phase()
-    d.add(painted_lunar(6.0, oy + 134.5, 5.2, frac, t, "wc_edge"))
-    d.text("micro", 18, oy + 137.5, f"{COPY['location']} · {phase_name} · {int(round(illum * 100))}%")
-    d.text("micro", 878, oy + 137.5, f"UPDATED {stats.get('updated_at', '')}", anchor="end")
+    d.add(painted_lunar(6.0, oy + 143.5, 5.5, frac, t, "wc_edge"))
+    d.text("micro", 19, oy + 147.0, f"{COPY['location']} · {phase_name} · {int(round(illum * 100))}%")
+    d.text("micro", 878, oy + 147.0, f"UPDATED {stats.get('updated_at', '')}", anchor="end")
 
     return d.render(t, embed_fonts=embed_fonts)
 

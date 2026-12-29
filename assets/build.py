@@ -569,7 +569,6 @@ def build_poster(theme_name, stats, embed_fonts=True):
 
     # Left: 3-Layer Watercolor Language Wash Bar (x: 0..436)
     d.text("microb", 0, oy + 27, "LANGUAGES")
-    d.text("micro", 436, oy + 27, "BY BYTE SHARE", anchor="end")
 
     langs = stats.get("languages") or DEFAULT_STATS["languages"]
     palette = [t["s1"], t["s2"], t["s3"], t["s4"]]
@@ -601,7 +600,6 @@ def build_poster(theme_name, stats, embed_fonts=True):
 
     # Right: 60-Day Dip-Pen Ink Tally + Flowing Watercolor Envelope Wash
     d.text("microb", int(right_x), oy + 27, "ACTIVITY · 60D")
-    d.text("micro", 878, oy + 27, "INK LOG", anchor="end")
 
     pulse = stats.get("daily_60d") or [0] * 60
     if len(pulse) < 2:
@@ -643,7 +641,7 @@ def build_poster(theme_name, stats, embed_fonts=True):
     d.text("micro", int(c2), oy + 115, "REPOS")
 
     d.text("metric", int(c3), oy + 99, fmt_num(stats.get("active_days_60d", 0)))
-    d.text("micro", int(c3), oy + 115, "ACTIVE · 60D")
+    d.text("micro", int(c3), oy + 115, "ACTIVE DAYS")
 
     # Bottom Observatory Stamp (Live Shanghai Lunar Phase + Sync Date)
     _, frac, illum, phase_name = lunar_phase()

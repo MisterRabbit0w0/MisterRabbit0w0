@@ -6,8 +6,8 @@ Usage:
   python assets/build.py --states   # preview how the poster ages while you are away
   python assets/build.py --fetch    # sync live GitHub GraphQL stats, then build
 
-Type is Raleway (300, lining figures), DM Sans (400), and Fragment Mono (400)
-(SIL OFL 1.1). Because GitHub serves profile SVGs through <img> (blocking
+Type is Raleway (300, lining figures), Caveat (400), DM Sans (400), and
+Fragment Mono (400) (SIL OFL 1.1). Because GitHub serves profile SVGs through <img> (blocking
 external resources), each SVG embeds exact glyph subsets as base64 woff2 along
 with transparent retina WebP watercolor plates. Original webfonts are cached in
 assets/.fontcache/ (gitignored).
@@ -55,7 +55,7 @@ COPY = dict(
 
 # ── The Machine That Inherits ────────────────────────────────────────────────
 # Full days without a contribution decide who is speaking. The machine writes in
-# mono, the human in DM Sans; its lines live in assets/logbook.json.
+# mono, the human by hand in Caveat; its lines live in assets/logbook.json.
 AWAY_NOTES = 3    # the paint starts to fade and the machine opens a log
 AWAY_VOICE = 7    # it answers in the first person and leaves a lamp on
 AWAY_ALONE = 30   # only the linework, the lamp and today's entry remain
@@ -68,10 +68,12 @@ VOICE = {
 # (key) -> (Google Fonts query, weight, keep_layout_features)
 FONTS = {
     ("display", 300): ("Raleway:wght@300", 300, True),
+    ("human", 400): ("Caveat:wght@400", 400, True),
     ("body", 400): ("DM+Sans:opsz,wght@9..40,400", 400, False),
     ("mono", 400): ("Fragment+Mono", 400, False),
 }
 FALLBACK = {
+    "human": '"Segoe Print", "Bradley Hand", cursive',
     "display": 'system-ui, -apple-system, "Segoe UI", sans-serif',
     "body": 'system-ui, -apple-system, "Segoe UI", sans-serif',
     "mono": 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
@@ -80,8 +82,8 @@ FALLBACK = {
 TYPE = {
     "kicker":  ("mono",    400, 10.5,  1.6,  "fg4", ""),
     "display": ("display", 300, 54.0, -0.4,  "fg1", 'font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;'),
-    "lead":    ("body",    400, 17.0,  0.05, "fg3", ""),
-    "prose":   ("body",    400, 15.5,  0.05, "fg2", ""),
+    "lead":    ("human",   400, 24.0,  0.0,  "fg3", ""),
+    "prose":   ("human",   400, 23.0,  0.0,  "fg2", ""),
     "voice":   ("mono",    400, 14.5, -0.2,  "fg3", ""),
     "log":     ("mono",    400, 13.0, -0.1,  "fg2", ""),
     "logbig":  ("mono",    400, 16.0, -0.2,  "fg1", ""),
@@ -405,8 +407,9 @@ def face_rule(key, chars):
         "--desubroutinize",
     ]
     if keep_features:
-        # Preserve Raleway's lining numerals (lnum) and kerning
-        args.append("--layout-features=lnum,kern")
+        # Preserve Raleway's lining numerals (lnum), Caveat's alternating letterforms
+        # (calt), and kerning
+        args.append("--layout-features=lnum,kern,calt")
     else:
         args.extend(["--layout-features=", "--drop-tables+=GSUB,GPOS"])
     subset.main(args)
@@ -713,10 +716,10 @@ def build_poster(theme_name, stats, embed_fonts=True):
     if away >= AWAY_VOICE:
         d.text("voice", 2, 164, VOICE[AWAY_ALONE if away >= AWAY_ALONE else AWAY_VOICE])
     else:
-        d.text("lead", 2, 164, COPY["lead"])
+        d.text("lead", 1, 165, COPY["lead"])
     if away < AWAY_ALONE:
         for idx, line in enumerate(COPY["prose"]):
-            d.text("prose", 2, 272 + idx * 28, line)
+            d.text("prose", 1, 272 + idx * 29, line)
     if entry:
         alone = away >= AWAY_ALONE
         cls, ly, lead = ("logbig", 278, 27) if alone else ("log", 361, 20)

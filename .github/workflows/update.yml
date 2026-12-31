@@ -10,6 +10,7 @@ on:
     paths:
       - "assets/build.py"
       - "assets/art/**"
+      - "assets/logbook.json"
 
 permissions:
   contents: write

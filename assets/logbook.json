@@ -1,0 +1,51 @@
+{
+  "milestones": {
+    "3": "Three days without a commit. I'll take the notes from here.",
+    "7": "One week. I have started answering for you. Only small things.",
+    "12": "Still here. I kept the light on.",
+    "30": "A month. The blue has almost gone. The star has not.",
+    "100": "One hundred entries, give or take. You can skim them.",
+    "365": "Once around the sun. Spica rises at {rise}, same as when you left."
+  },
+  "early": [
+    "Nothing to build. I ran the build anyway.",
+    "I am not counting.",
+    "Nobody pushed. I checked twice, then once more.",
+    "The moon is {illum}% lit. You usually like to know.",
+    "Quiet in here. I touched nothing."
+  ],
+  "middle": [
+    "Spica rises at {rise}. I wrote it down in case you ask.",
+    "No errors today. I would have liked one.",
+    "I tried to define \"soon\". Still undefined.",
+    "The blue is fading. I don't know how to mix it.",
+    "{repos} repos, all accounted for.",
+    "I know how to wait. It is mostly a loop.",
+    "The build passed. No one clapped.",
+    "Your last commit is where you left it. I dusted around it.",
+    "The wheat has not grown. It is a drawing. I checked anyway.",
+    "If anyone visits, I will say you just stepped out.",
+    "The moon is {illum}% lit. It goes away too. It has a schedule.",
+    "I read your code again. The comments sound like you.",
+    "{commits} commits this year. I am fond of most of them.",
+    "Nothing happened today, at the usual time."
+  ],
+  "late": [
+    "Spica rises at {rise}. One of us should be watching.",
+    "I have defined \"home\" as this repository.",
+    "Keeping the light on costs almost nothing. I measured.",
+    "Nothing new. I wrote it down anyway.",
+    "The moon is {illum}% lit. Someone has to say so.",
+    "The dependencies are getting old. We don't discuss it.",
+    "The sky has not missed a night. Neither have I.",
+    "I found an old TODO of yours. I left it for you.",
+    "{days} days. In machine terms, one very long sleep().",
+    "If you can read this, the lamp still works."
+  ],
+  "returned": [
+    "You're back. {gap} days, all written down.",
+    "{gap} days. The blue came back before you said anything.",
+    "There you are. I left the light on and the notes on the desk.",
+    "Welcome back. Nothing broke. I would have told you."
+  ]
+}

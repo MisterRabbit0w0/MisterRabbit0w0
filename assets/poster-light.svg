@@ -107,7 +107,7 @@
   <text class="micro" x="786" y="519">ACTIVE DAYS</text>
   <g>
     <circle cx="6.0" cy="547.5" r="5.5" fill="#e8eef3" stroke="#cbd5df" stroke-width="0.65"/>
-    <path d="M6.0 542.00 A5.5 5.5 0 0 0 6.0 553.00 A0.41 5.5 0 0 1 6.0 542.00 Z" fill="#2c4e70"/>
+    <path d="M6.0 542.00 A5.5 5.5 0 0 0 6.0 553.00 A0.39 5.5 0 0 1 6.0 542.00 Z" fill="#2c4e70"/>
   </g>
   <text class="micro" x="19" y="551.0">SHANGHAI &#183; 31.02&#176;N 121.43&#176;E &#183; LAST QUARTER &#183; 54%</text>
   <text class="micro" x="878" y="551.0" text-anchor="end">UPDATED 2026.12.31</text>
